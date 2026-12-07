@@ -1,0 +1,12 @@
+class Solution {
+    public int largestAltitude(int[] gain) {
+        int high=0,j=0;
+        for(int i:gain){
+            j+=i;
+            if(high<j){
+                high=j;
+            }
+        }
+        return high;
+    }
+}
