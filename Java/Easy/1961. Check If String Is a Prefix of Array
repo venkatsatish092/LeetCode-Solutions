@@ -1,0 +1,21 @@
+class Solution {
+    public boolean isPrefixString(String s, String[] words) {
+        StringBuilder sb = new StringBuilder();
+        
+        for (String word : words) {
+            sb.append(word);
+            
+            // Stop early if the combined string gets too long
+            if (sb.length() > s.length()) {
+                return false;
+            }
+            
+            // Check for a match as soon as the lengths are equal
+            if (sb.length() == s.length()) {
+                return s.equals(sb.toString());
+            }
+        }
+        
+        return false;
+    }
+}
